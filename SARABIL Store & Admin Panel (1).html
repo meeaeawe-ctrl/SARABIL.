@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سرابيل | SARABIL — متجر الألبسة والأحذية العصري</title>
+    <!-- خط Cairo العربي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        sarabil: {
+                            bg: '#FAFAF8',
+                            card: '#FFFFFF',
+                            text: '#1F2421',
+                            muted: '#6B726E',
+                            accent: '#2D4739',
+                            accentHover: '#1F3328',
+                            border: '#E6E4DD',
+                            soft: '#F2F0EA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAFAF8;
+            color: #1F2421;
+            scroll-behavior: smooth;
+        }
+        /* إخفاء شريط التمرير للأزرار الأفقية في الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* تحريك ناعم للدرج والنوافذ */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in-rtl {
+            animation: slideInRtl 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideInRtl {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .slide-in-ltr {
+            animation: slideInLtr 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideInLtr {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-sarabil-bg text-sarabil-text antialiased selection:bg-sarabil-accent selection:text-white">
+
+    <!-- 1. الشريط الإعلاني العلوي -->
+    <div class="bg-sarabil-accent text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <span data-i18n="topBar">توصيل لكافة المحافظات السورية &nbsp;|&nbsp; الدفع عند الاستلام &nbsp;|&nbsp; استبدال مرن خلال 7 أيام</span>
+    </div>
+
+    <!-- 2. شريط التنقل (Navbar) -->
+    <header class="sticky top-0 z-40 bg-sarabil-bg/95 backdrop-blur-md border-b border-sarabil-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2 sm:gap-3">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-2 shrink-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-sarabil-accent text-white flex items-center justify-center shadow-sm group-hover:bg-sarabil-accentHover transition">
+                        <!-- أيقونة حرف S مجنّحة مستوحاة من شعار SARABIL -->
+                        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 16C20 20 26 20 31 19C28 26 27 32 32 38C37 44 46 46 47 54C48 61 40 65 32 63C25 61 21 56 22 50C23 45 28 43 32 46C29 47 28 49 28.5 52C29 55 33 57 37 56C41 54 41.5 50 38 46C33 41 25 39 21 32C19 28 18 24 17.5 21C20.5 23 23.5 23.5 26 23C21 20 16 18 12 16Z" fill="white"/>
+                            <path d="M52 14C46 19 41 20 36.5 19.5C37.5 23.5 37 28 33.5 31C31.5 27.5 34.5 22.5 37.5 20C32 18 26.5 22 26 28.5C25.5 35 31 39 36 41.5C38.5 43.5 40 47 41 51C42.5 47 42 42.5 40 38.5C44.5 38.5 49 35 51.5 30C48.5 31 45.5 31 44 30C48.5 27 51.5 21 52 14Z" fill="white" fill-opacity="0.88"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-sarabil-text" data-i18n="brandAr">سرابيل</span>
+                        <span class="text-[10px] text-sarabil-muted font-semibold -mt-1 tracking-wider">SARABIL</span>
+                    </div>
+                </a>
+
+                <!-- روابط الأقسام الرئيسية (سطح المكتب) -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-sarabil-text">
+                    <button onclick="selectDepartment('all')" class="nav-dept-btn text-sarabil-accent transition hover:text-sarabil-accent" data-dept="all" data-i18n="navAll">الكل</button>
+                    <button onclick="selectDepartment('clothing')" class="nav-dept-btn transition hover:text-sarabil-accent" data-dept="clothing" data-i18n="navClothing">الألبسة</button>
+                    <button onclick="selectDepartment('footwear')" class="nav-dept-btn transition hover:text-sarabil-accent" data-dept="footwear" data-i18n="navFootwear">الأحذية</button>
+                    <a href="#about" class="transition hover:text-sarabil-accent" data-i18n="navAbout">من نحن</a>
+                </nav>
+
+                <!-- البحث، اللغة، الإعدادات/الإدارة، والسلة -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 justify-end max-w-md">
+                    <div class="relative w-full max-w-[140px] sm:max-w-[210px]">
+                        <input id="searchInput" type="text" placeholder="ابحث عن قميص، حذاء..." data-i18n-placeholder="searchPlaceholder"
+                            class="w-full bg-white border border-sarabil-border rounded-xl py-2 pr-8 pl-2.5 text-xs sm:text-sm focus:outline-none focus:border-sarabil-accent transition placeholder:text-sarabil-muted/70">
+                        <svg id="searchIcon" class="w-4 h-4 text-sarabil-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+
+                    <!-- زر تبديل اللغة -->
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-2 rounded-xl bg-white border border-sarabil-border text-xs font-bold text-sarabil-text hover:border-sarabil-accent hover:bg-sarabil-soft transition shrink-0" aria-label="تبديل اللغة">
+                        EN
+                    </button>
+
+                    <!-- زر إعدادات المتجر / قسم الإدارة -->
+                    <button onclick="openAdminGate()" class="p-2.5 rounded-xl bg-white border border-sarabil-border hover:border-sarabil-accent hover:bg-sarabil-soft transition shrink-0" title="إعدادات المتجر - قسم الإدارة" aria-label="إعدادات المتجر">
+                        <svg class="w-5 h-5 text-sarabil-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- زر السلة -->
+                    <button id="openCartBtn" class="relative p-2.5 rounded-xl bg-white border border-sarabil-border hover:border-sarabil-accent hover:bg-sarabil-soft transition shrink-0" aria-label="سلة الشراء">
+                        <svg class="w-5 h-5 text-sarabil-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cartCountBadge" class="absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-sarabil-accent text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. الواجهة الافتتاحية (Hero Section) -->
+    <section class="relative overflow-hidden border-b border-sarabil-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-5 text-center lg:text-start">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sarabil-soft text-sarabil-accent text-xs font-bold border border-sarabil-border">
+                        <span class="w-2 h-2 rounded-full bg-sarabil-accent"></span>
+                        <span data-i18n="heroBadge">تشكيلة الموسم الجديد في سوريا</span>
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-sarabil-text">
+                        <span data-i18n="heroTitlePrefix">SARABIL.. حيث تلتقي الأناقة بالراحة</span>
+                        <span class="text-sarabil-accent" data-i18n="heroTitleAccent">في كل خطوة</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-sarabil-muted max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroDesc">
+                        تصاميم عصرية مريحة من الألبسة والأحذية للرجال والنساء والأطفال، بخامات مختارة بعناية وتفاصيل دقيقة. اطلب أونلاين واستلم طلبك في باب بيتك بأي محافظة سورية.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#catalog" class="px-7 py-3.5 rounded-xl bg-sarabil-accent text-white font-bold text-sm hover:bg-sarabil-accentHover transition shadow-sm flex items-center gap-2">
+                            <span data-i18n="heroShopNow">تسوّق الآن</span>
+                            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                        <button onclick="openInfoModal('sizeGuide')" class="px-6 py-3.5 rounded-xl bg-white border border-sarabil-border text-sarabil-text font-bold text-sm hover:bg-sarabil-soft transition" data-i18n="sizeGuide">
+                            دليل المقاسات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية أنيقة -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-lg border border-sarabil-border bg-sarabil-soft aspect-[4/3] sm:aspect-[16/10]">
+                        <img src="https://placehold.co/1000x650/2D4739/FAFAF8?text=SARABIL+COLLECTION"
+                             alt="تشكيلة متجر سرابيل"
+                             onerror="this.src='https://placehold.co/800x500/2D4739/FFFFFF?text=SARABIL'"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent flex items-end p-5 sm:p-8">
+                            <div class="text-white">
+                                <p class="text-xs font-semibold opacity-90" data-i18n="heroBannerSmall">وصل حديثاً</p>
+                                <p class="text-lg sm:text-2xl font-extrabold" data-i18n="heroBannerBig">ألبسة وأحذية بجودة عالية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. شريط الثقة (Trust Bar) -->
+    <section class="bg-white border-b border-sarabil-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border/70">
+                    <div class="w-10 h-10 rounded-xl bg-sarabil-soft text-sarabil-accent flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-bold" data-i18n="trust1Title">الدفع عند الاستلام</h3>
+                        <p class="text-[11px] text-sarabil-muted" data-i18n="trust1Sub">عاين طلبك وادفع بأمان</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border/70">
+                    <div class="w-10 h-10 rounded-xl bg-sarabil-soft text-sarabil-accent flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-bold" data-i18n="trust2Title">توصيل لكل المحافظات</h3>
+                        <p class="text-[11px] text-sarabil-muted" data-i18n="trust2Sub">خلال 2 إلى 5 أيام عمل</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border/70">
+                    <div class="w-10 h-10 rounded-xl bg-sarabil-soft text-sarabil-accent flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-bold" data-i18n="trust3Title">استبدال مرن</h3>
+                        <p class="text-[11px] text-sarabil-muted" data-i18n="trust3Sub">استبدال المقاس خلال 7 أيام</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border/70">
+                    <div class="w-10 h-10 rounded-xl bg-sarabil-soft text-sarabil-accent flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-bold" data-i18n="trust4Title">جودة خامات مضمونة</h3>
+                        <p class="text-[11px] text-sarabil-muted" data-i18n="trust4Sub">مطابقة تامة للصور</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. المتجر والفلاتر (Catalog & Filters) -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-sarabil-text" data-i18n="catalogTitle">تشكيلة المتجر</h2>
+                <p id="resultsCount" class="text-sm text-sarabil-muted mt-1">عرض 12 منتجاً</p>
+            </div>
+
+            <!-- الترتيب -->
+            <div class="flex items-center gap-2 self-start md:self-auto">
+                <label for="sortSelect" class="text-xs font-bold text-sarabil-muted shrink-0" data-i18n="sortLabel">الترتيب:</label>
+                <select id="sortSelect" class="bg-white border border-sarabil-border rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:border-sarabil-accent">
+                    <option value="newest" data-i18n="sortNewest">الأحدث أولاً</option>
+                    <option value="priceLow" data-i18n="sortPriceLow">الأقل سعراً</option>
+                    <option value="priceHigh" data-i18n="sortPriceHigh">الأعلى سعراً</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- شريط الفلاتر (القسم الرئيسي، الفئة الفرعية، المقاس) -->
+        <div class="bg-white border border-sarabil-border rounded-2xl p-4 mb-8 space-y-4 shadow-sm">
+            <!-- 1. القسم الرئيسي (الكل / الألبسة / الأحذية) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <span class="text-xs font-bold text-sarabil-muted me-2 shrink-0" data-i18n="filterDeptLabel">القسم الرئيسي:</span>
+                <button onclick="selectDepartment('all')" data-dept-btn="all" class="dept-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-accent text-white" data-i18n="all">الكل</button>
+                <button onclick="selectDepartment('clothing')" data-dept-btn="clothing" class="dept-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60" data-i18n="clothing">الألبسة</button>
+                <button onclick="selectDepartment('footwear')" data-dept-btn="footwear" class="dept-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60" data-i18n="footwear">الأحذية</button>
+            </div>
+
+            <!-- 2. الفئة الفرعية (الكل / رجالي / نسائي / ولادي) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-sarabil-border/70">
+                <span class="text-xs font-bold text-sarabil-muted me-2 shrink-0" data-i18n="filterCatLabel">الفئة:</span>
+                <button onclick="filterCategory('all')" data-cat-btn="all" class="cat-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-text text-white" data-i18n="all">الكل</button>
+                <button onclick="filterCategory('men')" data-cat-btn="men" class="cat-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60" data-i18n="men">رجالي</button>
+                <button onclick="filterCategory('women')" data-cat-btn="women" class="cat-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60" data-i18n="women">نسائي</button>
+                <button onclick="filterCategory('kids')" data-cat-btn="kids" class="cat-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60" data-i18n="kids">ولادي</button>
+            </div>
+
+            <!-- 3. المقاسات (تتغير ديناميكياً حسب القسم) -->
+            <div id="sizeFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-sarabil-border/70">
+                <!-- تملأ عبر JS -->
+            </div>
+        </div>
+
+        <!-- شبكة المنتجات (2 عمود في الهاتف، 4 في الحاسوب) -->
+        <div id="productsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            <!-- يتم توليد البطاقات عبر JavaScript -->
+        </div>
+
+        <!-- رسالة عدم وجود نتائج -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-sarabil-border mt-4">
+            <p class="text-lg font-bold text-sarabil-text mb-2" data-i18n="emptyTitle">لا توجد منتجات مطابقة لبحثك</p>
+            <p class="text-sm text-sarabil-muted mb-5" data-i18n="emptySub">جرّب تغيير الفلاتر أو مسح كلمة البحث.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-sarabil-accent text-white text-sm font-bold hover:bg-sarabil-accentHover transition" data-i18n="resetFilters">إعادة ضبط الفلاتر</button>
+        </div>
+    </main>
+
+    <!-- قسم من نحن (About Us) -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="bg-white border border-sarabil-border rounded-3xl p-6 sm:p-10 text-center shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-sarabil-soft text-sarabil-accent text-xs font-bold mb-3" data-i18n="navAbout">من نحن</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-sarabil-text mb-4" data-i18n="aboutHeading">عن متجر سرابيل (SARABIL)</h2>
+            <p class="text-sm sm:text-base text-sarabil-muted max-w-3xl mx-auto leading-relaxed" data-i18n="aboutText">
+                في سرابيل (SARABIL)، نؤمن بأن ما ترتديه هو انعكاس لشخصيتك وثقتك. انطلقنا برؤية واضحة لتقديم تشكيلة متكاملة من الألبسة والأحذية للرجال والنساء والأطفال، تجمع بين التصاميم العصرية، الخامات المريحة، والجودة التي تدوم. نحن هنا لنمنحك تجربة تسوق سهلة وسريعة تليق بك، أينما كنت.
+            </p>
+        </div>
+    </section>
+
+    <!-- 9. تذييل الصفحة (Footer) -->
+    <footer class="bg-white border-t border-sarabil-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-sarabil-accent text-white flex items-center justify-center">
+                            <svg class="w-4 h-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 16C20 20 26 20 31 19C28 26 27 32 32 38C37 44 46 46 47 54C48 61 40 65 32 63C25 61 21 56 22 50C23 45 28 43 32 46C29 47 28 49 28.5 52C29 55 33 57 37 56C41 54 41.5 50 38 46C33 41 25 39 21 32C19 28 18 24 17.5 21C20.5 23 23.5 23.5 26 23C21 20 16 18 12 16Z" fill="white"/>
+                                <path d="M52 14C46 19 41 20 36.5 19.5C37.5 23.5 37 28 33.5 31C31.5 27.5 34.5 22.5 37.5 20C32 18 26.5 22 26 28.5C25.5 35 31 39 36 41.5C38.5 43.5 40 47 41 51C42.5 47 42 42.5 40 38.5C44.5 38.5 49 35 51.5 30C48.5 31 45.5 31 44 30C48.5 27 51.5 21 52 14Z" fill="white" fill-opacity="0.88"/>
+                            </svg>
+                        </div>
+                        <span class="font-extrabold text-xl" data-i18n="brandAr">سرابيل</span>
+                        <span class="text-xs font-bold text-sarabil-muted tracking-wider">SARABIL</span>
+                    </div>
+                    <p class="text-sm text-sarabil-muted leading-relaxed" data-i18n="footerDesc">
+                        متجر ألبسة وأحذية عصري مخصص للسوق السوري، نجمع بين جودة الخامات وسهولة الطلب والتوصيل السريع لكافة المحافظات.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-3" data-i18n="footerLinksTitle">روابط مهمة</h4>
+                    <ul class="space-y-2 text-sm text-sarabil-muted">
+                        <li><button onclick="openInfoModal('returnPolicy')" class="hover:text-sarabil-accent transition" data-i18n="returnPolicy">سياسة الاستبدال والاسترجاع</button></li>
+                        <li><button onclick="openInfoModal('faq')" class="hover:text-sarabil-accent transition" data-i18n="faq">الأسئلة الشائعة</button></li>
+                        <li><button onclick="openInfoModal('sizeGuide')" class="hover:text-sarabil-accent transition" data-i18n="sizeGuide">دليل المقاسات</button></li>
+                        <li><button onclick="openAdminGate()" class="hover:text-sarabil-accent transition font-semibold text-sarabil-text flex items-center gap-1.5" data-i18n="adminSettingsLink">إعدادات المتجر (قسم الإدارة)</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-3" data-i18n="footerContactTitle">التواصل والطلبات</h4>
+                    <ul class="space-y-2 text-sm text-sarabil-muted">
+                        <li data-i18n="footerLocation">سوريا - توصيل لكافة المحافظات</li>
+                        <li><span data-i18n="whatsappLabel">واتساب:</span> <span dir="ltr" class="font-semibold text-sarabil-text">+963 944 000 000</span></li>
+                        <li class="flex items-center gap-3 pt-1">
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-sarabil-soft text-xs font-bold text-sarabil-text hover:bg-sarabil-accent hover:text-white transition">Facebook</a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-sarabil-soft text-xs font-bold text-sarabil-text hover:bg-sarabil-accent hover:text-white transition">Instagram</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-sarabil-border mt-8 pt-6 text-center text-xs text-sarabil-muted" data-i18n="copyright">
+                © 2026 متجر سرابيل (SARABIL) — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. نافذة تفاصيل المنتج (Product Detail Modal) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl border border-sarabil-border fade-in relative">
+            <button onclick="closeProductModal()" class="absolute top-4 left-4 rtl:left-4 rtl:right-auto ltr:right-4 ltr:left-auto z-10 w-9 h-9 rounded-full bg-white/90 border border-sarabil-border flex items-center justify-center hover:bg-sarabil-soft transition" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- المحتوى يملأ عبر JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. درج سلة الشراء (Cart Drawer) -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeCart()" class="absolute inset-0 bg-black/45 backdrop-blur-sm"></div>
+        <aside id="cartDrawerPanel" class="absolute top-0 bottom-0 left-0 w-full max-w-md bg-white shadow-2xl flex flex-col slide-in-rtl">
+            <div class="flex items-center justify-between p-5 border-b border-sarabil-border">
+                <div class="flex items-center gap-2">
+                    <h3 class="font-extrabold text-lg" data-i18n="cartTitle">سلة الشراء</h3>
+                    <span id="cartDrawerCount" class="px-2 py-0.5 rounded-full bg-sarabil-soft text-sarabil-accent text-xs font-bold">0</span>
+                </div>
+                <button onclick="closeCart()" class="p-2 rounded-xl hover:bg-sarabil-soft transition" aria-label="إغلاق السلة">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- عناصر السلة -->
+            </div>
+
+            <div class="p-5 border-t border-sarabil-border bg-sarabil-bg space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-sarabil-muted font-semibold" data-i18n="cartSubtotalLabel">المجموع الفرعي (بدون توصيل):</span>
+                    <span id="cartSubtotal" class="font-extrabold text-lg text-sarabil-text">0 ل.س</span>
+                </div>
+                <button onclick="openCheckout()" id="goCheckoutBtn" class="w-full py-3.5 rounded-xl bg-sarabil-accent text-white font-bold text-sm hover:bg-sarabil-accentHover transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="checkoutBtn">
+                    إتمام الطلب
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 8. نافذة إتمام الطلب (Checkout Modal) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-sarabil-border fade-in">
+            <div class="sticky top-0 bg-white z-10 flex items-center justify-between p-5 border-b border-sarabil-border">
+                <h3 class="font-extrabold text-lg sm:text-xl" data-i18n="checkoutBtn">إتمام الطلب</h3>
+                <button onclick="closeCheckout()" class="p-2 rounded-xl hover:bg-sarabil-soft transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- نموذج الطلب -->
+            <form id="checkoutForm" class="p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" data-i18n="lblFullName">الاسم الكامل *</label>
+                        <input id="custName" required type="text" placeholder="مثال: أحمد محمد"
+                            class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sarabil-accent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" data-i18n="lblPhone">رقم الهاتف / واتساب *</label>
+                        <input id="custPhone" required type="tel" dir="ltr" placeholder="09XX XXX XXX"
+                            class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm text-start focus:outline-none focus:border-sarabil-accent">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" data-i18n="lblProvince">المحافظة *</label>
+                        <select id="custProvince" required onchange="updateCheckoutSummary()"
+                            class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-sarabil-accent">
+                            <option value="دمشق" data-fee="15000">دمشق (15,000 ل.س)</option>
+                            <option value="ريف دمشق" data-fee="20000">ريف دمشق (20,000 ل.س)</option>
+                            <option value="حلب" data-fee="30000">حلب (30,000 ل.س)</option>
+                            <option value="حمص" data-fee="25000">حمص (25,000 ل.س)</option>
+                            <option value="حماة" data-fee="25000">حماة (25,000 ل.س)</option>
+                            <option value="اللاذقية" data-fee="30000">اللاذقية (30,000 ل.س)</option>
+                            <option value="طرطوس" data-fee="30000">طرطوس (30,000 ل.س)</option>
+                            <option value="درعا" data-fee="25000">درعا (25,000 ل.س)</option>
+                            <option value="السويداء" data-fee="25000">السويداء (25,000 ل.س)</option>
+                            <option value="دير الزور" data-fee="40000">دير الزور (40,000 ل.س)</option>
+                            <option value="الحسكة" data-fee="45000">الحسكة (45,000 ل.س)</option>
+                            <option value="الرقة" data-fee="40000">الرقة (40,000 ل.س)</option>
+                            <option value="إدلب" data-fee="35000">إدلب (35,000 ل.س)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5" data-i18n="lblArea">المنطقة / الحي *</label>
+                        <input id="custArea" required type="text" placeholder="مثال: المزة / الشهباء / الإنشاءات"
+                            class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sarabil-accent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5" data-i18n="lblAddress">العنوان التفصيلي وأقرب نقطة دالة *</label>
+                    <input id="custAddress" required type="text" placeholder="الشارع، البناء، الطابق، قرب صيدلية..."
+                        class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sarabil-accent">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5" data-i18n="lblNotes">ملاحظات التوصيل (اختياري)</label>
+                    <input id="custNotes" type="text" placeholder="مثال: الاتصال قبل التوصيل بنصف ساعة"
+                        class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sarabil-accent">
+                </div>
+
+                <!-- طريقة الدفع -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-bold" data-i18n="lblPayment">طريقة الدفع</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-sarabil-accent bg-sarabil-soft/60 cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="COD" checked onchange="toggleTransferField()" class="accent-[#2D4739]">
+                            <div>
+                                <p class="text-sm font-bold" data-i18n="payCod">الدفع عند الاستلام</p>
+                                <p class="text-[11px] text-sarabil-muted" data-i18n="payCodSub">الطريقة الافتراضية والأكثر أماناً</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-sarabil-border bg-white cursor-pointer hover:border-sarabil-accent">
+                            <input type="radio" name="paymentMethod" value="TRANSFER" onchange="toggleTransferField()" class="accent-[#2D4739]">
+                            <div>
+                                <p class="text-sm font-bold" data-i18n="payTransfer">سيريتل كاش / MTN كاش</p>
+                                <p class="text-[11px] text-sarabil-muted" data-i18n="payTransferSub">تحويل محلي مباشر</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="transferRefBox" class="hidden pt-2">
+                        <label class="block text-xs font-bold mb-1.5" data-i18n="lblTransferRef">رقم عملية التحويل (اختياري)</label>
+                        <input id="transferRef" type="text" placeholder="أدخل رقم العملية لتسريع التأكيد"
+                            class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sarabil-accent">
+                    </div>
+                </div>
+
+                <!-- ملخص الحساب -->
+                <div class="bg-sarabil-bg border border-sarabil-border rounded-2xl p-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-sarabil-muted">
+                        <span data-i18n="sumSubtotal">المجموع الفرعي:</span>
+                        <span id="summarySubtotal" class="font-bold text-sarabil-text">0 ل.س</span>
+                    </div>
+                    <div class="flex justify-between text-sarabil-muted">
+                        <span><span data-i18n="sumShipping">أجور التوصيل</span> (<span id="summaryProvince">دمشق</span>):</span>
+                        <span id="summaryShipping" class="font-bold text-sarabil-text">15,000 ل.س</span>
+                    </div>
+                    <div class="border-t border-sarabil-border pt-2 flex justify-between text-base font-extrabold">
+                        <span data-i18n="sumTotal">الإجمالي النهائي:</span>
+                        <span id="summaryTotal" class="text-sarabil-accent">0 ل.س</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-sarabil-accent text-white font-bold text-sm hover:bg-sarabil-accentHover transition shadow-sm" data-i18n="confirmOrderBtn">
+                    تأكيد الطلب
+                </button>
+            </form>
+
+            <!-- رسالة نجاح الطلب -->
+            <div id="orderSuccessView" class="hidden p-6 sm:p-8 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-sarabil-soft text-sarabil-accent flex items-center justify-center">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h4 class="text-2xl font-extrabold text-sarabil-text" data-i18n="orderSuccessTitle">تم تسجيل طلبك بنجاح!</h4>
+                <p class="text-sm text-sarabil-muted"><span data-i18n="orderNumberLbl">رقم الطلب:</span> <strong id="successOrderId" class="text-sarabil-accent text-base"></strong></p>
+                <div id="successOrderSummary" class="text-start bg-sarabil-bg border border-sarabil-border rounded-2xl p-4 text-xs sm:text-sm space-y-1.5"></div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="successWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-3.5 rounded-xl bg-[#25D366] text-white font-bold text-sm hover:opacity-95 transition flex items-center justify-center gap-2" data-i18n="confirmWaBtn">
+                        إرسال وتأكيد الطلب عبر واتساب
+                    </a>
+                    <button onclick="closeCheckout()" class="px-6 py-3.5 rounded-xl bg-sarabil-soft text-sarabil-text font-bold text-sm hover:bg-sarabil-border/70 transition" data-i18n="backToStore">
+                        العودة للمتجر
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== نافذة تسجيل الدخول لقسم الإدارة (Admin Password Gate) ===== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-sarabil-border p-6 sm:p-8 fade-in relative">
+            <button onclick="closeAdminLogin()" class="absolute top-4 left-4 p-2 rounded-xl hover:bg-sarabil-soft transition" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-center space-y-2 mb-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-sarabil-accent text-white flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-sarabil-text">إعدادات المتجر — قسم الإدارة</h3>
+                <p class="text-xs text-sarabil-muted">أدخل كلمة المرور للدخول إلى لوحة تحكم سرابيل</p>
+            </div>
+            <form id="adminLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-sarabil-text">كلمة المرور</label>
+                    <input id="adminPasswordInput" type="password" dir="ltr" placeholder="••••••••••"
+                        class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-4 py-3 text-sm text-center font-bold tracking-widest focus:outline-none focus:border-sarabil-accent">
+                    <p id="adminLoginError" class="hidden text-xs text-red-600 font-bold mt-2 text-center">كلمة المرور غير صحيحة. يرجى المحاولة مجدداً.</p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-sarabil-accent text-white font-bold text-sm hover:bg-sarabil-accentHover transition shadow-sm">
+                    دخول إلى قسم الإدارة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== لوحة تحكم الإدارة الكاملة (Admin Dashboard Modal) ===== -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm p-2 sm:p-5">
+        <div class="bg-sarabil-bg rounded-3xl w-full max-w-6xl h-full max-h-[94vh] mx-auto shadow-2xl border border-sarabil-border flex flex-col overflow-hidden fade-in" dir="rtl">
+            <!-- رأس لوحة الإدارة -->
+            <div class="bg-white border-b border-sarabil-border px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sarabil-accent text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg text-sarabil-text">لوحة إدارة متجر سرابيل (SARABIL PRO)</h3>
+                        <p class="text-[11px] text-sarabil-muted">إدارة الزوار، المنتجات، الطلبات، ومساعد التسويق بالذكاء الصناعي</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition">
+                        قفل وخروج
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="p-2 rounded-xl bg-sarabil-soft hover:bg-sarabil-border/70 transition" aria-label="إغلاق">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التبويبات -->
+            <div class="bg-white border-b border-sarabil-border px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button onclick="switchAdminTab('overview')" data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-accent text-white">
+                    الإحصائيات والزوار
+                </button>
+                <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/70">
+                    إدارة المنتجات
+                </button>
+                <button onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/70">
+                    إدارة الطلبات
+                </button>
+                <button onclick="switchAdminTab('ai')" data-admin-tab="ai" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/70 flex items-center gap-1.5">
+                    <span>✨</span> مساعد التسويق والمبيعات (AI)
+                </button>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <!-- 1. تبويب الإحصائيات والزوار -->
+                <div id="adminTab-overview" class="admin-tab-panel space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm">
+                            <p class="text-xs font-bold text-sarabil-muted mb-1">عدد زائرين المتجر</p>
+                            <p id="kpiVisitors" class="text-2xl font-extrabold text-sarabil-accent">0</p>
+                            <p class="text-[11px] text-emerald-600 font-semibold mt-1">تحديث تلقائي مباشر</p>
+                        </div>
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm">
+                            <p class="text-xs font-bold text-sarabil-muted mb-1">إجمالي الطلبات</p>
+                            <p id="kpiTotalOrders" class="text-2xl font-extrabold text-sarabil-text">0</p>
+                            <p class="text-[11px] text-sarabil-muted mt-1">كل الطلبات المسجلة</p>
+                        </div>
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm">
+                            <p class="text-xs font-bold text-sarabil-muted mb-1">الطلبات المتممة</p>
+                            <p id="kpiCompletedOrders" class="text-2xl font-extrabold text-emerald-700">0</p>
+                            <p class="text-[11px] text-emerald-600 mt-1">تم تسليمها وإتمامها</p>
+                        </div>
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm">
+                            <p class="text-xs font-bold text-sarabil-muted mb-1">قيد الانتظار</p>
+                            <p id="kpiPendingOrders" class="text-2xl font-extrabold text-amber-600">0</p>
+                            <p class="text-[11px] text-amber-600 mt-1">بحاجة للإتمام</p>
+                        </div>
+                        <div class="col-span-2 lg:col-span-1 bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm">
+                            <p class="text-xs font-bold text-sarabil-muted mb-1">إجمالي المبيعات</p>
+                            <p id="kpiRevenue" class="text-lg sm:text-xl font-extrabold text-sarabil-accent">0 ل.س</p>
+                            <p class="text-[11px] text-sarabil-muted mt-1">من الطلبات المتممة</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-5 space-y-4">
+                            <h4 class="font-extrabold text-sm text-sarabil-text">ملخص حالة الطلبات</h4>
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-bold mb-1">
+                                        <span>الطلبات المتممة</span>
+                                        <span id="barCompletedPct">0%</span>
+                                    </div>
+                                    <div class="w-full h-3 rounded-full bg-sarabil-soft overflow-hidden">
+                                        <div id="barCompletedFill" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width:0%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-bold mb-1">
+                                        <span>طلبات قيد الانتظار</span>
+                                        <span id="barPendingPct">0%</span>
+                                    </div>
+                                    <div class="w-full h-3 rounded-full bg-sarabil-soft overflow-hidden">
+                                        <div id="barPendingFill" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-sarabil-border rounded-2xl p-5 space-y-3">
+                            <h4 class="font-extrabold text-sm text-sarabil-text">نظرة سريعة على المتجر</h4>
+                            <ul class="space-y-2 text-xs text-sarabil-muted">
+                                <li class="flex justify-between py-1.5 border-b border-sarabil-border/60">
+                                    <span>عدد المنتجات المعروضة حالياً</span>
+                                    <strong id="overviewProductCount" class="text-sarabil-text">12</strong>
+                                </li>
+                                <li class="flex justify-between py-1.5 border-b border-sarabil-border/60">
+                                    <span>أكثر الأقسام تنوعاً</span>
+                                    <strong class="text-sarabil-text">الألبسة والأحذية</strong>
+                                </li>
+                                <li class="flex justify-between py-1.5">
+                                    <span>حالة المتجر</span>
+                                    <strong class="text-emerald-600">نشط ومتاح للطلبات ●</strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. تبويب إدارة المنتجات -->
+                <div id="adminTab-products" class="admin-tab-panel hidden space-y-6">
+                    <!-- نموذج إضافة منتج جديد -->
+                    <div class="bg-white border border-sarabil-border rounded-2xl p-5 shadow-sm">
+                        <h4 class="font-extrabold text-sm sm:text-base text-sarabil-text mb-4">إضافة منتج جديد</h4>
+                        <form id="addProductForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">اسم المنتج (عربي) *</label>
+                                <input id="newProdName" required type="text" placeholder="مثال: سترة صوف رجالي"
+                                    class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">اسم المنتج (إنجليزي)</label>
+                                <input id="newProdNameEn" type="text" placeholder="Men Wool Sweater"
+                                    class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">القسم الرئيسي *</label>
+                                <select id="newProdDept" class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-sarabil-accent">
+                                    <option value="clothing">الألبسة (Clothing)</option>
+                                    <option value="footwear">الأحذية (Footwear)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">الفئة *</label>
+                                <select id="newProdCat" class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-sarabil-accent">
+                                    <option value="men">رجالي</option>
+                                    <option value="women">نسائي</option>
+                                    <option value="kids">ولادي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">السعر (ل.س) *</label>
+                                <input id="newProdPrice" required type="number" min="1000" placeholder="350000"
+                                    class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">رابط الصورة (اختياري)</label>
+                                <input id="newProdImage" type="url" dir="ltr" placeholder="https://..."
+                                    class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">الخامة / المادة</label>
+                                <input id="newProdFabric" type="text" placeholder="قطن طبيعي 100%"
+                                    class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                            </div>
+                            <div class="flex items-end gap-2">
+                                <div class="flex-1">
+                                    <label class="block text-[11px] font-bold mb-1">اسم اللون</label>
+                                    <input id="newProdColorName" type="text" placeholder="زيتي" value="زيتي"
+                                        class="w-full bg-sarabil-bg border border-sarabil-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sarabil-accent">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold mb-1">اللون</label>
+                                    <input id="newProdColorHex" type="color" value="#2D4739"
+                                        class="w-10 h-9 rounded-lg border border-sarabil-border cursor-pointer bg-white">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                                    <input id="newProdIsNew" type="checkbox" checked class="accent-[#2D4739] w-4 h-4">
+                                    تمييز المنتج بشارة "جديد"
+                                </label>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-sarabil-accent text-white text-xs font-bold hover:bg-sarabil-accentHover transition shadow-sm">
+                                    + إضافة المنتج للمتجر
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة المنتجات الحالية -->
+                    <div class="bg-white border border-sarabil-border rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-extrabold text-sm sm:text-base text-sarabil-text">المنتجات الحالية (<span id="adminProductsCount">0</span>)</h4>
+                        </div>
+                        <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- تملأ عبر JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. تبويب إدارة الطلبات -->
+                <div id="adminTab-orders" class="admin-tab-panel hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="filterAdminOrders('all')" data-order-filter="all" class="order-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-sarabil-text text-white transition">الكل</button>
+                            <button onclick="filterAdminOrders('pending')" data-order-filter="pending" class="order-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-white border border-sarabil-border text-sarabil-text hover:bg-sarabil-soft transition">قيد الانتظار</button>
+                            <button onclick="filterAdminOrders('completed')" data-order-filter="completed" class="order-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-white border border-sarabil-border text-sarabil-text hover:bg-sarabil-soft transition">المتممة</button>
+                        </div>
+                    </div>
+                    <div id="adminOrdersList" class="space-y-3">
+                        <!-- تملأ عبر JS -->
+                    </div>
+                </div>
+
+                <!-- 4. تبويب مساعد التسويق والمبيعات بالذكاء الصناعي -->
+                <div id="adminTab-ai" class="admin-tab-panel hidden h-full flex flex-col space-y-3">
+                    <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-sarabil-muted me-1">اقتراحات سريعة:</span>
+                        <button onclick="sendQuickAiPrompt('اقترح حملة إعلانية لمنتجاتنا الجديدة في متجر سرابيل')" class="px-3 py-1.5 rounded-lg bg-sarabil-soft hover:bg-sarabil-accent hover:text-white text-[11px] font-bold transition">حملة إعلانية لمنتجاتنا الجديدة</button>
+                        <button onclick="sendQuickAiPrompt('اكتب بوست انستغرام جذاب لتشكيلة الألبسة والأحذية مع هاشتاغات سورية')" class="px-3 py-1.5 rounded-lg bg-sarabil-soft hover:bg-sarabil-accent hover:text-white text-[11px] font-bold transition">بوست انستغرام لتشكيلة الصيف</button>
+                        <button onclick="sendQuickAiPrompt('كيف أزيد المبيعات والطلبات في دمشق وحلب؟')" class="px-3 py-1.5 rounded-lg bg-sarabil-soft hover:bg-sarabil-accent hover:text-white text-[11px] font-bold transition">زيادة المبيعات في دمشق وحلب</button>
+                        <button onclick="sendQuickAiPrompt('حلل وضع الطلبات والزوار الحالي وأعطني 3 خطوات عملية فوراً')" class="px-3 py-1.5 rounded-lg bg-sarabil-soft hover:bg-sarabil-accent hover:text-white text-[11px] font-bold transition">تحليل وضع الطلبات والزوار</button>
+                    </div>
+
+                    <div id="aiChatMessages" class="bg-white border border-sarabil-border rounded-2xl p-4 flex-1 min-h-[260px] max-h-[380px] overflow-y-auto space-y-3">
+                        <div class="bg-sarabil-soft text-sarabil-text rounded-2xl rounded-tr-sm p-3.5 text-xs sm:text-sm max-w-[90%] leading-relaxed">
+                            <p class="font-extrabold text-sarabil-accent mb-1">مساعد سرابيل الذكي (AI)</p>
+                            أهلاً بك في قسم الإدارة! أنا مساعدك المختص بالتسويق والمبيعات لمتجر <strong>سرابيل (SARABIL)</strong>. أستطيع قراءة إحصائيات متجرك الحالية (الزوار، الطلبات، والمنتجات) ومساعدتك في كتابة الإعلانات وزيادة المبيعات. كيف أساعدك اليوم؟
+                        </div>
+                    </div>
+
+                    <form id="aiChatForm" class="flex items-center gap-2">
+                        <input id="aiChatInput" type="text" placeholder="اكتب سؤالك التسويقي أو اطلب خطة مبيعات..."
+                            class="flex-1 bg-white border border-sarabil-border rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-sarabil-accent">
+                        <button id="aiSendBtn" type="submit" class="px-5 py-3 rounded-xl bg-sarabil-accent text-white text-xs sm:text-sm font-bold hover:bg-sarabil-accentHover transition shrink-0">
+                            إرسال
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوافذ المعلومات (دليل المقاسات / سياسة الاستبدال / الأسئلة الشائعة) -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto shadow-2xl border border-sarabil-border fade-in">
+            <div class="flex items-center justify-between p-5 border-b border-sarabil-border">
+                <h3 id="infoModalTitle" class="font-extrabold text-lg"></h3>
+                <button onclick="closeInfoModal()" class="p-2 rounded-xl hover:bg-sarabil-soft transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="infoModalBody" class="p-5 text-sm text-sarabil-muted leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast بسيط -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-5 py-3 rounded-xl bg-sarabil-text text-white text-sm font-bold shadow-lg fade-in"></div>
+
+    <script>
+        // ===== بيانات المتجر الأساسية =====
+        const WHATSAPP_NUMBER = '963944000000';
+        const ADMIN_PASSWORD = 'SARABIL PRO';
+
+        // قواميس الترجمة (عربي / إنجليزي)
+        const i18n = {
+            ar: {
+                topBar: 'توصيل لكافة المحافظات السورية  |  الدفع عند الاستلام  |  استبدال مرن خلال 7 أيام',
+                brandAr: 'سرابيل',
+                navAll: 'الكل',
+                navClothing: 'الألبسة',
+                navFootwear: 'الأحذية',
+                navAbout: 'من نحن',
+                searchPlaceholder: 'ابحث عن قميص، حذاء...',
+                heroBadge: 'تشكيلة الموسم الجديد في سوريا',
+                heroTitlePrefix: 'SARABIL.. حيث تلتقي الأناقة بالراحة',
+                heroTitleAccent: 'في كل خطوة',
+                heroDesc: 'تصاميم عصرية مريحة من الألبسة والأحذية للرجال والنساء والأطفال، بخامات مختارة بعناية وتفاصيل دقيقة. اطلب أونلاين واستلم طلبك في باب بيتك بأي محافظة سورية.',
+                heroShopNow: 'تسوّق الآن',
+                heroBannerSmall: 'وصل حديثاً',
+                heroBannerBig: 'ألبسة وأحذية بجودة عالية',
+                sizeGuide: 'دليل المقاسات',
+                trust1Title: 'الدفع عند الاستلام',
+                trust1Sub: 'عاين طلبك وادفع بأمان',
+                trust2Title: 'توصيل لكل المحافظات',
+                trust2Sub: 'خلال 2 إلى 5 أيام عمل',
+                trust3Title: 'استبدال مرن',
+                trust3Sub: 'استبدال المقاس خلال 7 أيام',
+                trust4Title: 'جودة خامات مضمونة',
+                trust4Sub: 'مطابقة تامة للصور',
+                catalogTitle: 'تشكيلة المتجر',
+                sortLabel: 'الترتيب:',
+                sortNewest: 'الأحدث أولاً',
+                sortPriceLow: 'الأقل سعراً',
+                sortPriceHigh: 'الأعلى سعراً',
+                filterDeptLabel: 'القسم الرئيسي:',
+                filterCatLabel: 'الفئة:',
+                filterSizeLabel: 'المقاس:',
+                all: 'الكل',
+                clothing: 'الألبسة',
+                footwear: 'الأحذية',
+                men: 'رجالي',
+                women: 'نسائي',
+                kids: 'ولادي',
+                emptyTitle: 'لا توجد منتجات مطابقة لبحثك',
+                emptySub: 'جرّب تغيير الفلاتر أو مسح كلمة البحث.',
+                resetFilters: 'إعادة ضبط الفلاتر',
+                aboutHeading: 'عن متجر سرابيل (SARABIL)',
+                aboutText: 'في سرابيل (SARABIL)، نؤمن بأن ما ترتديه هو انعكاس لشخصيتك وثقتك. انطلقنا برؤية واضحة لتقديم تشكيلة متكاملة من الألبسة والأحذية للرجال والنساء والأطفال، تجمع بين التصاميم العصرية، الخامات المريحة، والجودة التي تدوم. نحن هنا لنمنحك تجربة تسوق سهلة وسريعة تليق بك، أينما كنت.',
+                footerDesc: 'متجر ألبسة وأحذية عصري مخصص للسوق السوري، نجمع بين جودة الخامات وسهولة الطلب والتوصيل السريع لكافة المحافظات.',
+                footerLinksTitle: 'روابط مهمة',
+                returnPolicy: 'سياسة الاستبدال والاسترجاع',
+                faq: 'الأسئلة الشائعة',
+                adminSettingsLink: 'إعدادات المتجر (قسم الإدارة)',
+                footerContactTitle: 'التواصل والطلبات',
+                footerLocation: 'سوريا - توصيل لكافة المحافظات',
+                whatsappLabel: 'واتساب:',
+                copyright: '© 2026 متجر سرابيل (SARABIL) — جميع الحقوق محفوظة.',
+                cartTitle: 'سلة الشراء',
+                cartSubtotalLabel: 'المجموع الفرعي (بدون توصيل):',
+                checkoutBtn: 'إتمام الطلب',
+                lblFullName: 'الاسم الكامل *',
+                lblPhone: 'رقم الهاتف / واتساب *',
+                lblProvince: 'المحافظة *',
+                lblArea: 'المنطقة / الحي *',
+                lblAddress: 'العنوان التفصيلي وأقرب نقطة دالة *',
+                lblNotes: 'ملاحظات التوصيل (اختياري)',
+                lblPayment: 'طريقة الدفع',
+                payCod: 'الدفع عند الاستلام',
+                payCodSub: 'الطريقة الافتراضية والأكثر أماناً',
+                payTransfer: 'سيريتل كاش / MTN كاش',
+                payTransferSub: 'تحويل محلي مباشر',
+                lblTransferRef: 'رقم عملية التحويل (اختياري)',
+                sumSubtotal: 'المجموع الفرعي:',
+                sumShipping: 'أجور التوصيل',
+                sumTotal: 'الإجمالي النهائي:',
+                confirmOrderBtn: 'تأكيد الطلب',
+                orderSuccessTitle: 'تم تسجيل طلبك بنجاح!',
+                orderNumberLbl: 'رقم الطلب:',
+                confirmWaBtn: 'إرسال وتأكيد الطلب عبر واتساب',
+                backToStore: 'العودة للمتجر',
+                currency: 'ل.س',
+                badgeNew: 'جديد',
+                viewDetails: 'عرض التفاصيل',
+                addToCart: 'أضف إلى السلة',
+                orderViaWa: 'اطلب مباشرة عبر واتساب',
+                addedToast: 'تمت إضافة المنتج إلى السلة بنجاح'
+            },
+            en: {
+                topBar: 'Delivery across all Syrian governorates  |  Cash on Delivery  |  Flexible 7-day exchange',
+                brandAr: 'SARABIL',
+                navAll: 'All',
+                navClothing: 'Clothing',
+                navFootwear: 'Footwear',
+                navAbout: 'About Us',
+                searchPlaceholder: 'Search shirts, shoes...',
+                heroBadge: 'New Season Collection in Syria',
+                heroTitlePrefix: 'SARABIL.. Where elegance meets comfort',
+                heroTitleAccent: 'in every step',
+                heroDesc: 'Modern, comfortable clothing and footwear for men, women, and kids, crafted with carefully selected fabrics and fine details. Order online with delivery to your door anywhere in Syria.',
+                heroShopNow: 'Shop Now',
+                heroBannerSmall: 'New Arrival',
+                heroBannerBig: 'Quality Clothing & Footwear',
+                sizeGuide: 'Size Guide',
+                trust1Title: 'Cash on Delivery',
+                trust1Sub: 'Inspect your order & pay safely',
+                trust2Title: 'All Governorates',
+                trust2Sub: 'Delivered within 2–5 business days',
+                trust3Title: 'Flexible Exchange',
+                trust3Sub: 'Size exchange within 7 days',
+                trust4Title: 'Guaranteed Quality',
+                trust4Sub: 'True to photos & descriptions',
+                catalogTitle: 'Store Collection',
+                sortLabel: 'Sort:',
+                sortNewest: 'Newest First',
+                sortPriceLow: 'Price: Low to High',
+                sortPriceHigh: 'Price: High to Low',
+                filterDeptLabel: 'Department:',
+                filterCatLabel: 'Category:',
+                filterSizeLabel: 'Size:',
+                all: 'All',
+                clothing: 'Clothing',
+                footwear: 'Footwear',
+                men: 'Men',
+                women: 'Women',
+                kids: 'Kids',
+                emptyTitle: 'No matching products found',
+                emptySub: 'Try changing the filters or clearing your search.',
+                resetFilters: 'Reset Filters',
+                aboutHeading: 'About SARABIL',
+                aboutText: 'At SARABIL, we believe what you wear reflects your personality and confidence. We started with a clear vision to provide a complete collection of clothing and footwear for men, women, and children, combining modern designs, comfortable fabrics, and lasting quality. We are here to give you an easy, fast shopping experience wherever you are.',
+                footerDesc: 'A modern clothing and footwear store tailored for Syria, combining quality materials, easy ordering, and fast delivery.',
+                footerLinksTitle: 'Quick Links',
+                returnPolicy: 'Return & Exchange Policy',
+                faq: 'FAQ',
+                adminSettingsLink: 'Store Settings (Admin Panel)',
+                footerContactTitle: 'Contact & Orders',
+                footerLocation: 'Syria - Delivery to all governorates',
+                whatsappLabel: 'WhatsApp:',
+                copyright: '© 2026 SARABIL Store — All rights reserved.',
+                cartTitle: 'Shopping Cart',
+                cartSubtotalLabel: 'Subtotal (excl. shipping):',
+                checkoutBtn: 'Proceed to Checkout',
+                lblFullName: 'Full Name *',
+                lblPhone: 'Phone / WhatsApp *',
+                lblProvince: 'Governorate *',
+                lblArea: 'Area / District *',
+                lblAddress: 'Detailed Address & Landmark *',
+                lblNotes: 'Delivery Notes (optional)',
+                lblPayment: 'Payment Method',
+                payCod: 'Cash on Delivery',
+                payCodSub: 'Default & safest option',
+                payTransfer: 'Syriatel Cash / MTN Cash',
+                payTransferSub: 'Direct local transfer',
+                lblTransferRef: 'Transfer Reference (optional)',
+                sumSubtotal: 'Subtotal:',
+                sumShipping: 'Shipping',
+                sumTotal: 'Total:',
+                confirmOrderBtn: 'Confirm Order',
+                orderSuccessTitle: 'Order Placed Successfully!',
+                orderNumberLbl: 'Order ID:',
+                confirmWaBtn: 'Confirm Order via WhatsApp',
+                backToStore: 'Back to Store',
+                currency: 'SYP',
+                badgeNew: 'New',
+                viewDetails: 'View Details',
+                addToCart: 'Add to Cart',
+                orderViaWa: 'Order via WhatsApp',
+                addedToast: 'Added to cart successfully'
+            }
+        };
+
+        // 12 منتجاً افتراضياً (6 ألبسة + 6 أحذية)
+        const defaultProducts = [
+            {
+                id: 1,
+                department: 'clothing',
+                name: 'قميص كتان رجالي كلاسيك',
+                nameEn: 'Classic Men Linen Shirt',
+                category: 'men',
+                categoryAr: 'رجالي',
+                categoryEn: 'Men',
+                price: 385000,
+                isNew: true,
+                fabric: 'كتان طبيعي 100% مريح ومسامي',
+                care: 'غسيل بارد على دورة لطيفة، كوي بدرجة متوسطة',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/E6E4DD/2D4739?text=Linen+Shirt',
+                colors: [
+                    { name: 'زيتي', hex: '#2D4739' },
+                    { name: 'أبيض عاجي', hex: '#F5F2EB' },
+                    { name: 'كحلي', hex: '#1E2A38' }
+                ],
+                sizes: { S: true, M: true, L: true, XL: true, XXL: false },
+                reviews: [
+                    { user: 'محمد ح.', rating: 5, comment: 'خامة الكتان ممتازة ومريحة جداً في الصيف.' },
+                    { user: 'طارق ع.', rating: 4, comment: 'المقاس مطابق تماماً واللون أنيق.' }
+                ]
+            },
+            {
+                id: 2,
+                department: 'clothing',
+                name: 'بنطال تشينو رجالي بقصة مستقيمة',
+                nameEn: 'Men Straight Chino Pants',
+                category: 'men',
+                categoryAr: 'رجالي',
+                categoryEn: 'Men',
+                price: 420000,
+                isNew: false,
+                fabric: 'قطن ممشط مع نسبة 3% ليكرا لمرونة الحركة',
+                care: 'غسيل مقلوب بدرجة 30 مئوية',
+                delivery: '2 - 5 أيام عمل',
+                image: 'https://placehold.co/600x750/D8D5CE/1F2421?text=Chino+Pants',
+                colors: [
+                    { name: 'كاكي', hex: '#8F846B' },
+                    { name: 'رمادي فحمي', hex: '#434648' },
+                    { name: 'أسود', hex: '#1F2421' }
+                ],
+                sizes: { S: false, M: true, L: true, XL: true, XXL: true },
+                reviews: [
+                    { user: 'فادي ن.', rating: 5, comment: 'مريح في اللبس وخياطته متقنة.' }
+                ]
+            },
+            {
+                id: 3,
+                department: 'clothing',
+                name: 'فستان ميدي نسائي بحزام',
+                nameEn: 'Women Belted Midi Dress',
+                category: 'women',
+                categoryAr: 'نسائي',
+                categoryEn: 'Women',
+                price: 540000,
+                isNew: true,
+                fabric: 'فسكوز فاخر ناعم الملمس لا يلتصق',
+                care: 'غسيل يدوي أو آلي بارد، يفضل التجفيف بالظل',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/EFEAE2/1F2421?text=Midi+Dress',
+                colors: [
+                    { name: 'بيج رملي', hex: '#C8B8A6' },
+                    { name: 'أسود', hex: '#1F2421' },
+                    { name: 'عنابي هادئ', hex: '#6E2B35' }
+                ],
+                sizes: { S: true, M: true, L: true, XL: false, XXL: false },
+                reviews: [
+                    { user: 'رنا ك.', rating: 5, comment: 'رائع جداً والقصة أنيقة ومرتبة.' }
+                ]
+            },
+            {
+                id: 4,
+                department: 'clothing',
+                name: 'بليزر نسائي أوفر سايز',
+                nameEn: 'Women Oversized Blazer',
+                category: 'women',
+                categoryAr: 'نسائي',
+                categoryEn: 'Women',
+                price: 680000,
+                isNew: false,
+                fabric: 'كريب ثقيل مبطن بالكامل بحرفية عالية',
+                care: 'تنظيف جاف مفضل للحفاظ على القصة',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/E3DDD4/2D4739?text=Women+Blazer',
+                colors: [
+                    { name: 'أسود', hex: '#1F2421' },
+                    { name: 'زيتي داكن', hex: '#2D4739' },
+                    { name: 'كريمي', hex: '#E8DFD1' }
+                ],
+                sizes: { S: true, M: true, L: true, XL: true, XXL: false },
+                reviews: [
+                    { user: 'لين س.', rating: 5, comment: 'فخامة عالية وسهل التنسيق مع البنطال.' }
+                ]
+            },
+            {
+                id: 5,
+                department: 'clothing',
+                name: 'طقم ولادي قطني قطعتين',
+                nameEn: 'Kids 2-Piece Cotton Set',
+                category: 'kids',
+                categoryAr: 'ولادي',
+                categoryEn: 'Kids',
+                price: 265000,
+                isNew: true,
+                fabric: 'قطن سوري طبيعي 100% لطيف على بشرة الأطفال',
+                care: 'غسيل آلي بارد بدون مبيضات',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/E5ECE8/2D4739?text=Kids+Set',
+                colors: [
+                    { name: 'سماوي', hex: '#7FA6B8' },
+                    { name: 'أخضر نعناعي', hex: '#7C9A8E' }
+                ],
+                sizes: { S: true, M: true, L: true, XL: false, XXL: false },
+                reviews: [
+                    { user: 'أم يوسف', rating: 5, comment: 'ناعم جداً ومناسب لحركة الأطفال اليومية.' }
+                ]
+            },
+            {
+                id: 6,
+                department: 'clothing',
+                name: 'جاكيت ولادي خريفي مبطن',
+                nameEn: 'Kids Autumn Padded Jacket',
+                category: 'kids',
+                categoryAr: 'ولادي',
+                categoryEn: 'Kids',
+                price: 390000,
+                isNew: false,
+                fabric: 'خارجي مقاوم للهواء مع بطانة قطنية دافئة',
+                care: 'غسيل آلي على 30 درجة مئوية',
+                delivery: '2 - 5 أيام عمل',
+                image: 'https://placehold.co/600x750/DDE2DE/2D4739?text=Kids+Jacket',
+                colors: [
+                    { name: 'خردلي هادئ', hex: '#C29B48' },
+                    { name: 'زيتي', hex: '#2D4739' }
+                ],
+                sizes: { S: true, M: true, L: false, XL: true, XXL: false },
+                reviews: [
+                    { user: 'نور م.', rating: 4, comment: 'دافئ وخفيف ومطابق للصور.' }
+                ]
+            },
+            {
+                id: 7,
+                department: 'footwear',
+                name: 'حذاء رياضي رجالي مريح',
+                nameEn: 'Men Comfort Runner Sneaker',
+                category: 'men',
+                categoryAr: 'رجالي',
+                categoryEn: 'Men',
+                price: 490000,
+                isNew: true,
+                fabric: 'نسيج شبكي متين مع نعل طبي ممتص للصدمات',
+                care: 'تنظيف بقطعة قماش رطبة والابتعاد عن الغسالة',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/DCE3DF/1F2421?text=Men+Sneaker',
+                colors: [
+                    { name: 'أبيض', hex: '#F9F9F7' },
+                    { name: 'رمادي', hex: '#7A7F7C' },
+                    { name: 'أسود', hex: '#1F2421' }
+                ],
+                sizes: { '40': true, '41': true, '42': true, '43': true, '44': true },
+                reviews: [
+                    { user: 'سامر د.', rating: 5, comment: 'مريح جداً للمشي الطويل ووزنه خفيف.' }
+                ]
+            },
+            {
+                id: 8,
+                department: 'footwear',
+                name: 'حذاء لوفر جلدي رجالي',
+                nameEn: 'Men Leather Loafer',
+                category: 'men',
+                categoryAr: 'رجالي',
+                categoryEn: 'Men',
+                price: 620000,
+                isNew: false,
+                fabric: 'جلد طبيعي معالج مع بطانة داخلية ناعمة',
+                care: 'تلميع بكريم الجلد المخصص وحفظه بمكان جاف',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/E6E1D6/1F2421?text=Leather+Loafer',
+                colors: [
+                    { name: 'بني غامق', hex: '#4B3621' },
+                    { name: 'أسود', hex: '#1F2421' }
+                ],
+                sizes: { '40': true, '41': true, '42': true, '43': false, '44': true },
+                reviews: [
+                    { user: 'خالد ز.', rating: 5, comment: 'جلد فاخر وأنيق للمناسبات والعمل.' }
+                ]
+            },
+            {
+                id: 9,
+                department: 'footwear',
+                name: 'سنيكرز نسائي كاجوال ناعم',
+                nameEn: 'Women Casual Soft Sneaker',
+                category: 'women',
+                categoryAr: 'نسائي',
+                categoryEn: 'Women',
+                price: 430000,
+                isNew: true,
+                fabric: 'جلد صناعي فاخر سهل التنظيف مع نعل مرن',
+                care: 'يمسح بإسفنجة مبللة بلطف',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/F0EAE6/4A3D39?text=Women+Sneaker',
+                colors: [
+                    { name: 'بيج', hex: '#D8C7B8' },
+                    { name: 'أبيض', hex: '#F9F9F7' }
+                ],
+                sizes: { '38': true, '39': true, '40': true, '41': false },
+                reviews: [
+                    { user: 'دانا ب.', rating: 5, comment: 'خفيف جداً ويناسب الإطلالات اليومية.' }
+                ]
+            },
+            {
+                id: 10,
+                department: 'footwear',
+                name: 'بوت نسائي أنيق بكعب مريح',
+                nameEn: 'Women Elegant Ankle Boot',
+                category: 'women',
+                categoryAr: 'نسائي',
+                categoryEn: 'Women',
+                price: 710000,
+                isNew: false,
+                fabric: 'شامواه فاخر مقاوم للبلل مع سحاب جانبي متين',
+                care: 'فرشاة ناعمة خاصة بالشامواه',
+                delivery: '2 - 5 أيام عمل',
+                image: 'https://placehold.co/600x750/E2DDD5/2D4739?text=Ankle+Boot',
+                colors: [
+                    { name: 'أسود', hex: '#1F2421' },
+                    { name: 'بني رملي', hex: '#8A735E' }
+                ],
+                sizes: { '38': true, '39': true, '40': true, '41': true },
+                reviews: [
+                    { user: 'مايا ف.', rating: 5, comment: 'الكعب ثابت ومريح جداً طوال اليوم.' }
+                ]
+            },
+            {
+                id: 11,
+                department: 'footwear',
+                name: 'حذاء رياضي ولادي لاصق',
+                nameEn: 'Kids Velcro Sport Shoe',
+                category: 'kids',
+                categoryAr: 'ولادي',
+                categoryEn: 'Kids',
+                price: 295000,
+                isNew: true,
+                fabric: 'خامة رياضية متينة قابلة للتهوية مع شريط لاصق عملي',
+                care: 'تنظيف بقطعة قماش مبللة',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/E5ECE8/1F2421?text=Kids+Sport',
+                colors: [
+                    { name: 'كحلي', hex: '#1E2A38' },
+                    { name: 'زيتي', hex: '#2D4739' }
+                ],
+                sizes: { '38': true, '39': true, '40': false },
+                reviews: [
+                    { user: 'أبو كريم', rating: 5, comment: 'عملي جداً وسهل اللبس للأولاد.' }
+                ]
+            },
+            {
+                id: 12,
+                department: 'footwear',
+                name: 'صندل ولادي مريح للصيف',
+                nameEn: 'Kids Summer Comfort Sandal',
+                category: 'kids',
+                categoryAr: 'ولادي',
+                categoryEn: 'Kids',
+                price: 230000,
+                isNew: false,
+                fabric: 'نعل مطاطي مانع للانزلاق مع أحزمة مبطنة',
+                care: 'غسيل بالماء والصابون الخفيف',
+                delivery: '2 - 4 أيام عمل',
+                image: 'https://placehold.co/600x750/EFECE4/2D4739?text=Kids+Sandal',
+                colors: [
+                    { name: 'بيج', hex: '#C8B8A6' },
+                    { name: 'أخضر هادئ', hex: '#5D7A6A' }
+                ],
+                sizes: { '38': true, '39': true, '40': true },
+                reviews: [
+                    { user: 'هبة ر.', rating: 4, comment: 'خفيف ومريح وثابت أثناء المشي.' }
+                ]
+            }
+        ];
+
+        // تحميل المنتجات من localStorage أو الافتراضي
+        let products = [];
+        try {
+            const saved = localStorage.getItem('sarabil_products');
+            products = saved ? JSON.parse(saved) : [...defaultProducts];
+        } catch {
+            products = [...defaultProducts];
+        }
+        function saveProducts() {
+            localStorage.setItem('sarabil_products', JSON.stringify(products));
+        }
+
+        // تحميل الطلبات من localStorage
+        let orders = [];
+        try {
+            const savedOrders = localStorage.getItem('sarabil_orders');
+            orders = savedOrders ? JSON.parse(savedOrders) : [];
+        } catch {
+            orders = [];
+        }
+        function saveOrders() {
+            localStorage.setItem('sarabil_orders', JSON.stringify(orders));
+        }
+
+        // عداد زوار المتجر
+        let visitorsCount = parseInt(localStorage.getItem('sarabil_visitors') || '1248', 10);
+        visitorsCount += 1;
+        localStorage.setItem('sarabil_visitors', String(visitorsCount));
+
+        const clothingSizes = ['S', 'M', 'L', 'XL', 'XXL'];
+        const footwearSizes = ['38', '39', '40', '41', '42', '43', '44'];
+
+        // ===== الحالة (State) =====
+        let state = {
+            lang: 'ar',
+            department: 'all',
+            category: 'all',
+            size: 'all',
+            search: '',
+            sort: 'newest',
+            cart: JSON.parse(localStorage.getItem('sarabil_cart') || '[]'),
+            adminUnlocked: false,
+            adminTab: 'overview',
+            orderFilter: 'all'
+        };
+
+        let activeModalProduct = null;
+        let selectedColor = '';
+        let selectedSize = '';
+
+        // ===== تنسيق السعر بالليرة السورية =====
+        function formatSYP(num) {
+            const cur = i18n[state.lang].currency;
+            return new Intl.NumberFormat('en-US').format(num) + ' ' + cur;
+        }
+        function formatSYPAr(num) {
+            return new Intl.NumberFormat('en-US').format(num) + ' ل.س';
+        }
+
+        // ===== تبديل اللغة =====
+        function toggleLanguage() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            const isAr = state.lang === 'ar';
+            document.documentElement.lang = state.lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').textContent = isAr ? 'EN' : 'AR';
+
+            const searchIcon = document.getElementById('searchIcon');
+            searchIcon.className = `w-4 h-4 text-sarabil-muted absolute ${isAr ? 'right-2.5' : 'left-2.5'} top-1/2 -translate-y-1/2 pointer-events-none`;
+            const searchInput = document.getElementById('searchInput');
+            searchInput.className = `w-full bg-white border border-sarabil-border rounded-xl py-2 ${isAr ? 'pr-8 pl-2.5' : 'pl-8 pr-2.5'} text-xs sm:text-sm focus:outline-none focus:border-sarabil-accent transition placeholder:text-sarabil-muted/70`;
+
+            const panel = document.getElementById('cartDrawerPanel');
+            panel.className = `absolute top-0 bottom-0 ${isAr ? 'left-0 slide-in-rtl' : 'right-0 slide-in-ltr'} w-full max-w-md bg-white shadow-2xl flex flex-col`;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (i18n[state.lang][key]) el.textContent = i18n[state.lang][key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (i18n[state.lang][key]) el.placeholder = i18n[state.lang][key];
+            });
+
+            renderSizeFilters();
+            renderProducts();
+            renderCart();
+        }
+
+        // ===== حفظ السلة وتحديث العدادات =====
+        function saveCart() {
+            localStorage.setItem('sarabil_cart', JSON.stringify(state.cart));
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCountBadge').textContent = totalItems;
+            document.getElementById('cartDrawerCount').textContent = totalItems;
+        }
+
+        // ===== إشعار Toast =====
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        // ===== توليد أزرار المقاسات ديناميكياً حسب القسم =====
+        function renderSizeFilters() {
+            const row = document.getElementById('sizeFilterRow');
+            let availableSizes = [];
+            if (state.department === 'clothing') availableSizes = clothingSizes;
+            else if (state.department === 'footwear') availableSizes = footwearSizes;
+            else availableSizes = [...clothingSizes, ...footwearSizes];
+
+            const lbl = i18n[state.lang].filterSizeLabel;
+            const allLbl = i18n[state.lang].all;
+
+            row.innerHTML = `
+                <span class="text-xs font-bold text-sarabil-muted me-2 shrink-0">${lbl}</span>
+                <button onclick="filterSize('all')" data-size-btn="all" class="size-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition shrink-0 ${state.size === 'all' ? 'bg-sarabil-text text-white' : 'bg-sarabil-bg border border-sarabil-border hover:border-sarabil-accent'}">${allLbl}</button>
+                ${availableSizes.map(sz => `
+                    <button onclick="filterSize('${sz}')" data-size-btn="${sz}" class="size-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition shrink-0 ${state.size === sz ? 'bg-sarabil-text text-white' : 'bg-sarabil-bg border border-sarabil-border hover:border-sarabil-accent'}">${sz}</button>
+                `).join('')}
+            `;
+        }
+
+        // ===== عرض المنتجات =====
+        function renderProducts() {
+            let list = [...products];
+            const isAr = state.lang === 'ar';
+
+            if (state.department !== 'all') list = list.filter(p => p.department === state.department);
+            if (state.category !== 'all') list = list.filter(p => p.category === state.category);
+            if (state.size !== 'all') list = list.filter(p => p.sizes && p.sizes[state.size]);
+            if (state.search.trim() !== '') {
+                const q = state.search.trim().toLowerCase();
+                list = list.filter(p =>
+                    (p.name || '').toLowerCase().includes(q) ||
+                    (p.nameEn || '').toLowerCase().includes(q) ||
+                    (p.categoryAr || '').includes(q) ||
+                    (p.categoryEn || '').toLowerCase().includes(q)
+                );
+            }
+
+            if (state.sort === 'priceLow') list.sort((a, b) => a.price - b.price);
+            else if (state.sort === 'priceHigh') list.sort((a, b) => b.price - a.price);
+            else list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+            document.getElementById('resultsCount').textContent = isAr
+                ? `عرض ${list.length} منتج${list.length === 1 ? '' : 'ات'}`
+                : `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const title = isAr ? p.name : (p.nameEn || p.name);
+                const catLabel = isAr ? p.categoryAr : p.categoryEn;
+                return `
+                <article class="group bg-white rounded-2xl border border-sarabil-border overflow-hidden hover:shadow-md hover:border-sarabil-accent/40 transition flex flex-col">
+                    <div class="relative aspect-[4/5] bg-sarabil-soft overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                        <img src="${p.image}" alt="${title}"
+                             onerror="this.src='https://placehold.co/600x750/E6E4DD/1F2421?text=SARABIL'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        ${p.isNew ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-sarabil-accent text-white text-[10px] font-bold shadow-sm">${i18n[state.lang].badgeNew}</span>` : ''}
+                        <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/90 text-sarabil-text text-[10px] font-bold border border-sarabil-border/60">${catLabel}</span>
+                    </div>
+                    <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <h3 onclick="openProductModal(${p.id})" class="font-bold text-xs sm:text-sm text-sarabil-text hover:text-sarabil-accent transition cursor-pointer line-clamp-2 leading-snug">${title}</h3>
+                            <p class="font-extrabold text-sm sm:text-base text-sarabil-accent mt-1.5">${formatSYP(p.price)}</p>
+                            <div class="flex items-center gap-1.5 mt-2">
+                                ${(p.colors || []).map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color:${c.hex}"></span>`).join('')}
+                            </div>
+                        </div>
+                        <button onclick="openProductModal(${p.id})" class="w-full py-2 sm:py-2.5 rounded-xl bg-sarabil-soft text-sarabil-text hover:bg-sarabil-accent hover:text-white text-xs font-bold transition">
+                            ${i18n[state.lang].viewDetails}
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // ===== دوال الفلترة =====
+        function selectDepartment(dept) {
+            state.department = dept;
+            state.size = 'all';
+            document.querySelectorAll('.dept-pill').forEach(btn => {
+                const active = btn.dataset.deptBtn === dept;
+                btn.className = `dept-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 ${active ? 'bg-sarabil-accent text-white' : 'bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60'}`;
+            });
+            document.querySelectorAll('.nav-dept-btn').forEach(btn => {
+                btn.classList.toggle('text-sarabil-accent', btn.dataset.dept === dept);
+            });
+            renderSizeFilters();
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const active = btn.dataset.catBtn === cat;
+                btn.className = `cat-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 ${active ? 'bg-sarabil-text text-white' : 'bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/60'}`;
+            });
+            renderProducts();
+        }
+
+        function filterSize(size) {
+            state.size = size;
+            renderSizeFilters();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.department = 'all';
+            state.category = 'all';
+            state.size = 'all';
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            selectDepartment('all');
+            filterCategory('all');
+        }
+
+        // ===== نافذة تفاصيل المنتج =====
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            activeModalProduct = p;
+            selectedColor = (p.colors && p.colors[0]) ? p.colors[0].name : 'قياسي';
+            selectedSize = Object.keys(p.sizes || {}).find(s => p.sizes[s]) || '';
+
+            renderProductModalContent();
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderProductModalContent() {
+            const p = activeModalProduct;
+            const isAr = state.lang === 'ar';
+            const title = isAr ? p.name : (p.nameEn || p.name);
+            const catLabel = isAr ? p.categoryAr : p.categoryEn;
+            const waText = encodeURIComponent(`مرحباً متجر سرابيل، أود طلب المنتج التالي:\n- القطعة: ${p.name}\n- اللون: ${selectedColor}\n- المقاس: ${selectedSize}\n- السعر: ${formatSYP(p.price)}`);
+
+            const reviewsHtml = (p.reviews || []).map(r => `
+                <div class="bg-sarabil-bg border border-sarabil-border/80 rounded-xl p-2.5 text-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-sarabil-text">${r.user}</span>
+                        <span class="text-amber-500">${'★'.repeat(r.rating)}</span>
+                    </div>
+                    <p class="text-sarabil-muted">${r.comment}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('productModalContent').innerHTML = `
+                <div class="bg-sarabil-soft aspect-[4/5] md:aspect-auto">
+                    <img src="${p.image}" alt="${title}"
+                         onerror="this.src='https://placehold.co/600x750/E6E4DD/1F2421?text=SARABIL'"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 sm:p-7 flex flex-col justify-between gap-4">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sarabil-soft text-sarabil-accent text-[11px] font-bold mb-2">${catLabel} • ${isAr ? 'متوفر للطلب' : 'In Stock'}</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-sarabil-text">${title}</h3>
+                            <p class="text-xl font-extrabold text-sarabil-accent mt-1">${formatSYP(p.price)}</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold mb-2">${isAr ? 'اللون:' : 'Color:'} <span class="text-sarabil-muted font-semibold">${selectedColor}</span></p>
+                            <div class="flex flex-wrap gap-2.5">
+                                ${(p.colors || []).map(c => `
+                                    <button onclick="selectModalColor('${c.name}')" title="${c.name}"
+                                        class="w-8 h-8 rounded-full border-2 transition flex items-center justify-center ${selectedColor === c.name ? 'border-sarabil-accent scale-110' : 'border-sarabil-border'}"
+                                        style="background-color:${c.hex}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-xs font-bold">${isAr ? 'المقاس:' : 'Size:'} <span class="text-sarabil-muted font-semibold">${selectedSize}</span></p>
+                                <button onclick="openInfoModal('sizeGuide')" class="text-xs font-bold text-sarabil-accent underline underline-offset-4 hover:opacity-80">${i18n[state.lang].sizeGuide}</button>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${Object.entries(p.sizes || {}).map(([size, available]) => `
+                                    <button onclick="${available ? `selectModalSize('${size}')` : ''}" ${available ? '' : 'disabled'}
+                                        class="min-w-[46px] py-2 px-3 rounded-xl text-xs font-bold border transition
+                                        ${!available ? 'opacity-35 cursor-not-allowed line-through bg-sarabil-bg border-sarabil-border' :
+                                          selectedSize === size ? 'bg-sarabil-accent text-white border-sarabil-accent' :
+                                          'bg-white text-sarabil-text border-sarabil-border hover:border-sarabil-accent'}">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-sarabil-bg border border-sarabil-border rounded-2xl p-3.5 text-xs space-y-1.5 text-sarabil-muted">
+                            <p><strong class="text-sarabil-text">${isAr ? 'الخامة:' : 'Material:'}</strong> ${p.fabric || 'جودة عالية مختارة'}</p>
+                            <p><strong class="text-sarabil-text">${isAr ? 'العناية:' : 'Care:'}</strong> ${p.care || 'غسيل لطيف بدرجة حرارة منخفضة'}</p>
+                            <p><strong class="text-sarabil-text">${isAr ? 'مدة التوصيل:' : 'Delivery:'}</strong> ${p.delivery || '2 - 4 أيام عمل'}</p>
+                        </div>
+
+                        ${reviewsHtml ? `
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-sarabil-text">${isAr ? 'تقييمات العملاء:' : 'Customer Reviews:'}</p>
+                            <div class="space-y-2 max-h-32 overflow-y-auto">${reviewsHtml}</div>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="space-y-2.5 pt-2">
+                        <button onclick="addToCartFromModal()" class="w-full py-3.5 rounded-xl bg-sarabil-accent text-white font-bold text-sm hover:bg-sarabil-accentHover transition shadow-sm">
+                            ${i18n[state.lang].addToCart}
+                        </button>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 rounded-xl border border-[#25D366] text-[#1A9E4A] bg-[#25D366]/10 font-bold text-sm hover:bg-[#25D366]/20 transition flex items-center justify-center gap-2">
+                            ${i18n[state.lang].orderViaWa}
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectModalColor(colorName) {
+            selectedColor = colorName;
+            renderProductModalContent();
+        }
+        function selectModalSize(sizeName) {
+            selectedSize = sizeName;
+            renderProductModalContent();
+        }
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ===== إضافة للسلة وإدارة السلة =====
+        function addToCartFromModal() {
+            if (!activeModalProduct || !selectedSize) return;
+            const key = `${activeModalProduct.id}-${selectedColor}-${selectedSize}`;
+            const existing = state.cart.find(item => item.key === key);
+            if (existing) existing.qty += 1;
+            else {
+                state.cart.push({
+                    key,
+                    id: activeModalProduct.id,
+                    name: activeModalProduct.name,
+                    nameEn: activeModalProduct.nameEn,
+                    price: activeModalProduct.price,
+                    image: activeModalProduct.image,
+                    color: selectedColor,
+                    size: selectedSize,
+                    qty: 1
+                });
+            }
+            saveCart();
+            closeProductModal();
+            showToast(i18n[state.lang].addedToast);
+            openCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const checkoutBtn = document.getElementById('goCheckoutBtn');
+            const isAr = state.lang === 'ar';
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 text-sarabil-muted space-y-2">
+                        <p class="font-bold text-sarabil-text">${isAr ? 'سلة الشراء فارغة' : 'Your cart is empty'}</p>
+                        <p class="text-xs">${isAr ? 'تصفح التشكيلة وأضف القطع التي تعجبك.' : 'Browse the collection and add your favorite items.'}</p>
+                    </div>
+                `;
+                subtotalEl.textContent = formatSYP(0);
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            subtotalEl.textContent = formatSYP(subtotal);
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-bold text-xs sm:text-sm truncate">${isAr ? item.name : (item.nameEn || item.name)}</h4>
+                            <button onclick="removeCartItem('${item.key}')" class="text-sarabil-muted hover:text-red-600 text-xs" title="حذف">✕</button>
+                        </div>
+                        <p class="text-[11px] text-sarabil-muted">${isAr ? 'اللون:' : 'Color:'} ${item.color} | ${isAr ? 'المقاس:' : 'Size:'} ${item.size}</p>
+                        <div class="flex items-center justify-between mt-1.5">
+                            <div class="flex items-center gap-2 bg-white border border-sarabil-border rounded-lg px-1.5 py-0.5">
+                                <button onclick="changeQty('${item.key}', -1)" class="w-6 h-6 font-bold hover:text-sarabil-accent">-</button>
+                                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                                <button onclick="changeQty('${item.key}', 1)" class="w-6 h-6 font-bold hover:text-sarabil-accent">+</button>
+                            </div>
+                            <span class="font-extrabold text-xs sm:text-sm text-sarabil-accent">${formatSYP(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(key, delta) {
+            const item = state.cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) state.cart = state.cart.filter(i => i.key !== key);
+            saveCart();
+            renderCart();
+        }
+
+        function removeCartItem(key) {
+            state.cart = state.cart.filter(i => i.key !== key);
+            saveCart();
+            renderCart();
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById('cartDrawer').classList.remove('hidden');
+        }
+        function closeCart() {
+            document.getElementById('cartDrawer').classList.add('hidden');
+        }
+
+        // ===== إتمام الطلب (Checkout) =====
+        function openCheckout() {
+            if (state.cart.length === 0) return;
+            closeCart();
+            document.getElementById('checkoutForm').classList.remove('hidden');
+            document.getElementById('orderSuccessView').classList.add('hidden');
+            updateCheckoutSummary();
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleTransferField() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            document.getElementById('transferRefBox').classList.toggle('hidden', method !== 'TRANSFER');
+        }
+
+        function updateCheckoutSummary() {
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const select = document.getElementById('custProvince');
+            const option = select.options[select.selectedIndex];
+            const fee = parseInt(option.dataset.fee, 10) || 15000;
+
+            document.getElementById('summarySubtotal').textContent = formatSYP(subtotal);
+            document.getElementById('summaryProvince').textContent = select.value;
+            document.getElementById('summaryShipping').textContent = formatSYP(fee);
+            document.getElementById('summaryTotal').textContent = formatSYP(subtotal + fee);
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const select = document.getElementById('custProvince');
+            const province = select.value;
+            const fee = parseInt(select.options[select.selectedIndex].dataset.fee, 10);
+            const area = document.getElementById('custArea').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const transferRef = document.getElementById('transferRef').value.trim();
+
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const total = subtotal + fee;
+            const orderId = 'SRB-' + Math.floor(100000 + Math.random() * 900000);
+            const paymentAr = method === 'COD' ? 'الدفع عند الاستلام' : `تحويل محلي (سيريتل/MTN كاش)${transferRef ? ' - رقم العملية: ' + transferRef : ''}`;
+
+            // حفظ الطلب في localStorage للوحة الإدارة
+            orders.unshift({
+                id: orderId,
+                date: new Date().toLocaleString('ar-SY'),
+                customerName: name,
+                phone: phone,
+                province: province,
+                area: area,
+                address: address,
+                notes: notes,
+                paymentMethod: paymentAr,
+                items: state.cart.map(i => ({ name: i.name, color: i.color, size: i.size, qty: i.qty, price: i.price })),
+                subtotal: subtotal,
+                shipping: fee,
+                total: total,
+                status: 'pending'
+            });
+            saveOrders();
+
+            const itemsText = state.cart.map(i => `• ${i.name} (${i.color} / ${i.size}) × ${i.qty} = ${formatSYP(i.price * i.qty)}`).join('\n');
+            const waMessage = encodeURIComponent(
+                `مرحباً متجر سرابيل (SARABIL)، أؤكد طلبي رقم: ${orderId}\n\n` +
+                `الاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${province} - ${area} - ${address}\n` +
+                `${notes ? 'ملاحظات: ' + notes + '\n' : ''}` +
+                `طريقة الدفع: ${paymentAr}\n\nالمنتجات:\n${itemsText}\n\n` +
+                `المجموع الفرعي: ${formatSYP(subtotal)}\nالتوصيل: ${formatSYP(fee)}\nالإجمالي النهائي: ${formatSYP(total)}`
+            );
+
+            document.getElementById('successOrderId').textContent = orderId;
+            document.getElementById('successOrderSummary').innerHTML = `
+                <p><strong>العميل:</strong> ${name} (${phone})</p>
+                <p><strong>العنوان:</strong> ${province}، ${area}، ${address}</p>
+                <p><strong>الدفع:</strong> ${paymentAr}</p>
+                <p><strong>الإجمالي مع التوصيل:</strong> <span class="text-sarabil-accent font-extrabold">${formatSYP(total)}</span></p>
+            `;
+            document.getElementById('successWhatsappLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+
+            document.getElementById('checkoutForm').classList.add('hidden');
+            document.getElementById('orderSuccessView').classList.remove('hidden');
+
+            state.cart = [];
+            saveCart();
+            renderCart();
+        });
+
+        // ===== قسم الإدارة (Admin Panel) =====
+        function openAdminGate() {
+            if (state.adminUnlocked) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('adminLoginError').classList.add('hidden');
+                document.getElementById('adminPasswordInput').value = '';
+                const m = document.getElementById('adminLoginModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            }
+        }
+        function closeAdminLogin() {
+            const m = document.getElementById('adminLoginModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const val = document.getElementById('adminPasswordInput').value.trim();
+            if (val === ADMIN_PASSWORD) {
+                state.adminUnlocked = true;
+                closeAdminLogin();
+                openAdminDashboard();
+                showToast('مرحباً بك في قسم الإدارة');
+            } else {
+                document.getElementById('adminLoginError').classList.remove('hidden');
+            }
+        });
+        function openAdminDashboard() {
+            refreshAdminUI();
+            document.getElementById('adminDashboardModal').classList.remove('hidden');
+        }
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('hidden');
+        }
+        function logoutAdmin() {
+            state.adminUnlocked = false;
+            closeAdminDashboard();
+            showToast('تم قفل قسم الإدارة بنجاح');
+        }
+
+        function switchAdminTab(tab) {
+            state.adminTab = tab;
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('adminTab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.dataset.adminTab === tab;
+                btn.className = `admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1.5 ${active ? 'bg-sarabil-accent text-white' : 'bg-sarabil-soft text-sarabil-text hover:bg-sarabil-border/70'}`;
+            });
+            refreshAdminUI();
+        }
+
+        function refreshAdminUI() {
+            const totalOrders = orders.length;
+            const completedOrders = orders.filter(o => o.status === 'completed');
+            const pendingOrders = orders.filter(o => o.status === 'pending');
+            const revenue = completedOrders.reduce((s, o) => s + (o.total || 0), 0);
+
+            document.getElementById('kpiVisitors').textContent = new Intl.NumberFormat('en-US').format(visitorsCount);
+            document.getElementById('kpiTotalOrders').textContent = totalOrders;
+            document.getElementById('kpiCompletedOrders').textContent = completedOrders.length;
+            document.getElementById('kpiPendingOrders').textContent = pendingOrders.length;
+            document.getElementById('kpiRevenue').textContent = formatSYPAr(revenue);
+            document.getElementById('overviewProductCount').textContent = products.length;
+
+            const compPct = totalOrders ? Math.round((completedOrders.length / totalOrders) * 100) : 0;
+            const pendPct = totalOrders ? Math.round((pendingOrders.length / totalOrders) * 100) : 0;
+            document.getElementById('barCompletedPct').textContent = compPct + '%';
+            document.getElementById('barPendingPct').textContent = pendPct + '%';
+            document.getElementById('barCompletedFill').style.width = compPct + '%';
+            document.getElementById('barPendingFill').style.width = pendPct + '%';
+
+            renderAdminProducts();
+            renderAdminOrders();
+        }
+
+        // إدارة المنتجات داخل لوحة التحكم
+        function renderAdminProducts() {
+            document.getElementById('adminProductsCount').textContent = products.length;
+            const list = document.getElementById('adminProductsList');
+            list.innerHTML = products.map(p => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-sarabil-bg border border-sarabil-border">
+                    <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/100x120/E6E4DD/1F2421?text=SRB'" class="w-14 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-xs sm:text-sm text-sarabil-text truncate">${p.name}</h5>
+                        <p class="text-[11px] text-sarabil-muted">${p.department === 'clothing' ? 'ألبسة' : 'أحذية'} • ${p.categoryAr}</p>
+                        <p class="font-extrabold text-xs text-sarabil-accent mt-0.5">${formatSYPAr(p.price)}</p>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition shrink-0">
+                        حذف
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveProducts();
+            renderProducts();
+            refreshAdminUI();
+            showToast('تم حذف المنتج من المتجر');
+        }
+
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newProdName').value.trim();
+            const nameEn = document.getElementById('newProdNameEn').value.trim() || name;
+            const dept = document.getElementById('newProdDept').value;
+            const cat = document.getElementById('newProdCat').value;
+            const price = parseInt(document.getElementById('newProdPrice').value, 10) || 250000;
+            const image = document.getElementById('newProdImage').value.trim() || `https://placehold.co/600x750/E6E4DD/2D4739?text=${encodeURIComponent(nameEn)}`;
+            const fabric = document.getElementById('newProdFabric').value.trim() || 'خامة ممتازة مختارة بعناية';
+            const colorName = document.getElementById('newProdColorName').value.trim() || 'زيتي';
+            const colorHex = document.getElementById('newProdColorHex').value || '#2D4739';
+            const isNew = document.getElementById('newProdIsNew').checked;
+
+            const catMap = { men: { ar: 'رجالي', en: 'Men' }, women: { ar: 'نسائي', en: 'Women' }, kids: { ar: 'ولادي', en: 'Kids' } };
+            const sizesObj = dept === 'clothing'
+                ? { S: true, M: true, L: true, XL: true, XXL: true }
+                : { '38': true, '39': true, '40': true, '41': true, '42': true, '43': true, '44': true };
+
+            products.unshift({
+                id: Date.now(),
+                department: dept,
+                name,
+                nameEn,
+                category: cat,
+                categoryAr: catMap[cat].ar,
+                categoryEn: catMap[cat].en,
+                price,
+                isNew,
+                fabric,
+                care: 'غسيل لطيف حسب تعليمات البطاقة',
+                delivery: '2 - 4 أيام عمل',
+                image,
+                colors: [{ name: colorName, hex: colorHex }],
+                sizes: sizesObj,
+                reviews: []
+            });
+            saveProducts();
+            renderProducts();
+            refreshAdminUI();
+            this.reset();
+            showToast('تمت إضافة المنتج الجديد بنجاح!');
+        });
+
+        // إدارة الطلبات داخل لوحة التحكم
+        function filterAdminOrders(status) {
+            state.orderFilter = status;
+            document.querySelectorAll('.order-filter-btn').forEach(btn => {
+                const active = btn.dataset.orderFilter === status;
+                btn.className = `order-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-sarabil-text text-white' : 'bg-white border border-sarabil-border text-sarabil-text hover:bg-sarabil-soft'}`;
+            });
+            renderAdminOrders();
+        }
+
+        function renderAdminOrders() {
+            const container = document.getElementById('adminOrdersList');
+            let list = [...orders];
+            if (state.orderFilter !== 'all') list = list.filter(o => o.status === state.orderFilter);
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white border border-sarabil-border rounded-2xl p-10 text-center text-sm text-sarabil-muted">لا توجد طلبات في هذا القسم حالياً.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(o => {
+                const isDone = o.status === 'completed';
+                const itemsHtml = (o.items || []).map(i => `<span class="inline-block bg-sarabil-soft px-2 py-0.5 rounded-md text-[11px] me-1 mb-1">${i.name} (${i.color}/${i.size}) × ${i.qty}</span>`).join('');
+                return `
+                <div class="bg-white border border-sarabil-border rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sarabil-border/70 pb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-sm text-sarabil-text">${o.id}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${isDone ? 'متمم' : 'قيد الانتظار'}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-sarabil-muted">${o.date || ''}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <p><strong>العميل:</strong> ${o.customerName} (<span dir="ltr">${o.phone}</span>)</p>
+                        <p><strong>العنوان:</strong> ${o.province} - ${o.area} - ${o.address}</p>
+                        <p><strong>الدفع:</strong> ${o.paymentMethod}</p>
+                        <p><strong>الإجمالي:</strong> <strong class="text-sarabil-accent">${formatSYPAr(o.total)}</strong></p>
+                    </div>
+                    <div>${itemsHtml}</div>
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        ${!isDone ? `<button onclick="completeOrder('${o.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">✓ إتمام الطلب</button>` : ''}
+                        <button onclick="deleteOrder('${o.id}')" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition">حذف</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function completeOrder(id) {
+            const ord = orders.find(o => o.id === id);
+            if (!ord) return;
+            ord.status = 'completed';
+            saveOrders();
+            refreshAdminUI();
+            showToast(`تم إتمام الطلب ${id} بنجاح`);
+        }
+
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            saveOrders();
+            refreshAdminUI();
+            showToast('تم حذف الطلب');
+        }
+
+        // ===== مساعد التسويق والمبيعات بالذكاء الصناعي (Gemini API) =====
+        function appendAiMessage(role, text) {
+            const box = document.getElementById('aiChatMessages');
+            const div = document.createElement('div');
+            if (role === 'user') {
+                div.className = 'bg-sarabil-accent text-white rounded-2xl rounded-tl-sm p-3 text-xs sm:text-sm max-w-[85%] mr-auto leading-relaxed whitespace-pre-line';
+                div.textContent = text;
+            } else {
+                div.className = 'bg-sarabil-soft text-sarabil-text rounded-2xl rounded-tr-sm p-3.5 text-xs sm:text-sm max-w-[92%] leading-relaxed whitespace-pre-line';
+                div.innerHTML = `<p class="font-extrabold text-sarabil-accent mb-1">مساعد سرابيل الذكي (AI)</p>` + text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendQuickAiPrompt(promptText) {
+            document.getElementById('aiChatInput').value = promptText;
+            document.getElementById('aiChatForm').dispatchEvent(new Event('submit'));
+        }
+
+        document.getElementById('aiChatForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('aiChatInput');
+            const userText = input.value.trim();
+            if (!userText) return;
+            input.value = '';
+            appendAiMessage('user', userText);
+
+            const sendBtn = document.getElementById('aiSendBtn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'جاري التفكير...';
+
+            const completedCount = orders.filter(o => o.status === 'completed').length;
+            const pendingCount = orders.filter(o => o.status === 'pending').length;
+            const storeContext = `إحصائيات متجر سرابيل (SARABIL) الحالية: عدد الزوار ${visitorsCount}، عدد المنتجات ${products.length} (ألبسة وأحذية للرجال والنساء والأطفال في سوريا)، إجمالي الطلبات ${orders.length} (منها ${completedCount} متممة و${pendingCount} قيد الانتظار).`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: `${storeContext}\n\nسؤال مدير المتجر: ${userText}` }] }],
+                    systemInstruction: {
+                        parts: [{ text: "أنت مساعد تسويق ومبيعات خبير مخصص لمتجر ألبسة وأحذية سوري اسمه سرابيل (SARABIL). أجب باللغة العربية بأسلوب عملي ومختصر وجذاب، وقدم أفكاراً تناسب السوق السوري (الدفع عند الاستلام، التوصيل لكل المحافظات السورية، فيسبوك وانستغرام وواتساب)." }]
+                    }
+                };
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (reply) {
+                    appendAiMessage('ai', reply);
+                } else {
+                    appendAiMessage('ai', 'تم استلام طلبك. لتنشيط المبيعات في سرابيل، ننصح بنشر فيديو قصير يعرض خامات المنتجات الجديدة مع التركيز على ميزة الدفع عند الاستلام والمعاينة والتوصيل لكافة المحافظات السورية.');
+                }
+            } catch (err) {
+                appendAiMessage('ai', 'بناءً على بيانات متجرك الحالية (' + visitorsCount + ' زائر و' + products.length + ' منتجاً): أنصحك بإطلاق عرض "شحن مجاني عند طلب قطعتين" في دمشق وحلب، مع نشر صور واضحة للخامات في ستوري إنستغرام ورابط طلب مباشر عبر واتساب.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'إرسال';
+            }
+        });
+
+        // ===== نوافذ المعلومات (دليل المقاسات / الاستبدال / الأسئلة) =====
+        function openInfoModal(type) {
+            const title = document.getElementById('infoModalTitle');
+            const body = document.getElementById('infoModalBody');
+
+            if (type === 'sizeGuide') {
+                title.textContent = state.lang === 'ar' ? 'دليل المقاسات (الألبسة والأحذية)' : 'Size Guide (Clothing & Footwear)';
+                body.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="font-bold text-sarabil-text mb-2">${state.lang === 'ar' ? 'مقاسات الألبسة (بالسنتيمتر):' : 'Clothing Sizes (cm):'}</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-center border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-sarabil-soft text-sarabil-text">
+                                            <th class="p-2 border border-sarabil-border">المقاس</th>
+                                            <th class="p-2 border border-sarabil-border">عرض الصدر</th>
+                                            <th class="p-2 border border-sarabil-border">الطول</th>
+                                            <th class="p-2 border border-sarabil-border">عرض الكتف</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td class="p-2 border border-sarabil-border font-bold">S</td><td class="p-2 border border-sarabil-border">49 سم</td><td class="p-2 border border-sarabil-border">68 سم</td><td class="p-2 border border-sarabil-border">42 سم</td></tr>
+                                        <tr><td class="p-2 border border-sarabil-border font-bold">M</td><td class="p-2 border border-sarabil-border">52 سم</td><td class="p-2 border border-sarabil-border">70 سم</td><td class="p-2 border border-sarabil-border">44 سم</td></tr>
+                                        <tr><td class="p-2 border border-sarabil-border font-bold">L</td><td class="p-2 border border-sarabil-border">55 سم</td><td class="p-2 border border-sarabil-border">72 سم</td><td class="p-2 border border-sarabil-border">46 سم</td></tr>
+                                        <tr><td class="p-2 border border-sarabil-border font-bold">XL</td><td class="p-2 border border-sarabil-border">58 سم</td><td class="p-2 border border-sarabil-border">74 سم</td><td class="p-2 border border-sarabil-border">48 سم</td></tr>
+                                        <tr><td class="p-2 border border-sarabil-border font-bold">XXL</td><td class="p-2 border border-sarabil-border">61 سم</td><td class="p-2 border border-sarabil-border">76 سم</td><td class="p-2 border border-sarabil-border">50 سم</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-sarabil-text mb-2">${state.lang === 'ar' ? 'مقاسات الأحذية (طول القدم):' : 'Footwear Sizes (Foot Length):'}</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-center border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-sarabil-soft text-sarabil-text">
+                                            <th class="p-2 border border-sarabil-border">EU</th>
+                                            <th class="p-2 border border-sarabil-border">38</th>
+                                            <th class="p-2 border border-sarabil-border">39</th>
+                                            <th class="p-2 border border-sarabil-border">40</th>
+                                            <th class="p-2 border border-sarabil-border">41</th>
+                                            <th class="p-2 border border-sarabil-border">42</th>
+                                            <th class="p-2 border border-sarabil-border">43</th>
+                                            <th class="p-2 border border-sarabil-border">44</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="p-2 border border-sarabil-border font-bold">CM</td>
+                                            <td class="p-2 border border-sarabil-border">24</td>
+                                            <td class="p-2 border border-sarabil-border">24.5</td>
+                                            <td class="p-2 border border-sarabil-border">25.5</td>
+                                            <td class="p-2 border border-sarabil-border">26</td>
+                                            <td class="p-2 border border-sarabil-border">27</td>
+                                            <td class="p-2 border border-sarabil-border">27.5</td>
+                                            <td class="p-2 border border-sarabil-border">28.5</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="text-xs bg-sarabil-bg p-3 rounded-xl border border-sarabil-border"><strong>نصيحة:</strong> إذا كنت بين مقاسين، ننصح باختيار المقاس الأكبر لراحة أفضل.</p>
+                    </div>
+                `;
+            } else if (type === 'returnPolicy') {
+                title.textContent = i18n[state.lang].returnPolicy;
+                body.innerHTML = `
+                    <ul class="list-disc pr-5 space-y-2">
+                        <li>يمكنك استبدال المقاس أو القطعة خلال <strong>7 أيام</strong> من تاريخ الاستلام.</li>
+                        <li>يجب أن تكون القطعة بحالتها الأصلية وغير مغسولة أو مستخدمة ومع بطاقة السعر.</li>
+                        <li>يحق لك معاينة الطلب عند الاستلام قبل الدفع للمندوب.</li>
+                        <li>للاستبدال تواصل معنا عبر واتساب مع رقم الطلب.</li>
+                    </ul>
+                `;
+            } else {
+                title.textContent = i18n[state.lang].faq;
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div><h4 class="font-bold text-sarabil-text">كم تستغرق مدة التوصيل؟</h4><p>داخل دمشق وريفها 1-2 يوم عمل، ولباقي المحافظات السورية 2-5 أيام عمل.</p></div>
+                        <div><h4 class="font-bold text-sarabil-text">هل يوجد دفع إلكتروني؟</h4><p>نوفر الدفع عند الاستلام كخيار أساسي، بالإضافة للتحويل عبر سيريتل كاش أو MTN كاش.</p></div>
+                        <div><h4 class="font-bold text-sarabil-text">هل الصور مطابقة للواقع؟</h4><p>نعم، نحرص على أن تكون الألوان والخامات مطابقة تماماً للوصف.</p></div>
+                    </div>
+                `;
+            }
+
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ===== ربط الأحداث الأولية =====
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            state.search = e.target.value;
+            renderProducts();
+        });
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            state.sort = e.target.value;
+            renderProducts();
+        });
+
+        // التهيئة عند تحميل الصفحة
+        saveCart();
+        renderSizeFilters();
+        renderProducts();
+    </script>
+</body>
+</html>
